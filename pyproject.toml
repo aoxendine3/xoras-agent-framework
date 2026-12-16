@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xoras-agent-framework"
+version = "2.4.4"
+description = "Enterprise Multi-Agent Runtime, MTPO Lock-Free Concurrency & AST Security Governance Framework"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "XORAS Systems LLC", email = "engineering@xoras.ai" }]
+requires-python = ">=3.9"
+dependencies = [
+    "pyyaml>=6.0",
+    "cryptography>=41.0.0",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Security",
+    "Topic :: System :: Distributed Computing",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+keywords = [
+    "multi-agent",
+    "governance",
+    "mtpo",
+    "concurrency",
+    "merkle-dag",
+    "ast-security",
+    "soc2-compliance",
+    "provenance",
+    "xoras"
+]
+
+[project.urls]
+Homepage = "https://aoxendine3.github.io/upgp-proving-ground/"
+"MTPO Concurrency" = "https://aoxendine3.github.io/mtpo/"
+"MARS Reasoning" = "https://aoxendine3.github.io/mars/"
+"REASONS Canvas" = "https://aoxendine3.github.io/reasons/"
+"Verification Receipt" = "https://raw.githubusercontent.com/aoxendine3/mtpo/main/VERIFICATION_RECEIPT.md"
+Repository = "https://github.com/aoxendine3/xoras-agent-framework"
+
+[project.scripts]
+xoras = "xoras.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
