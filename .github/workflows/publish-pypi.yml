@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-and-publish:
     name: Build & Publish via PyPI OIDC Trusted Publishing
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     environment:
       name: pypi
       url: https://pypi.org/p/xoras-agent-framework
