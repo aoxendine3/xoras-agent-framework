@@ -1,0 +1,12 @@
+
+# Per-platform builds of the native library (macOS .dylib is committed for convenience)
+native/*.so
+native/*.dll
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.DS_Store

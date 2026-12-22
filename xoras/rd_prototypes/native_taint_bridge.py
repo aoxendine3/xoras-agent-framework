@@ -5,6 +5,7 @@ Binds Python runtime directly to native libxoras_taint_lattice.dylib for microse
 
 import ctypes
 import os
+import sys
 from dataclasses import dataclass
 from typing import Optional
 
@@ -25,11 +26,28 @@ class XORASTaintResult(ctypes.Structure):
         ("reason", ctypes.c_char * 128),
     ]
 
+def _native_library_name() -> str:
+    """Shared-library file name for this platform."""
+    if sys.platform == "darwin":
+        return "libxoras_taint_lattice.dylib"
+    if sys.platform.startswith("win"):
+        return "xoras_taint_lattice.dll"
+    return "libxoras_taint_lattice.so"
+
+
+def _native_library_path() -> str:
+    """First existing copy of the native library: repo native/ dir, then this package dir."""
+    name = _native_library_name()
+    here = os.path.dirname(__file__)
+    for candidate in (os.path.join(here, "..", "..", "native", name), os.path.join(here, name)):
+        if os.path.exists(candidate):
+            return candidate
+    return os.path.join(here, "..", "..", "native", name)
+
+
 class NativeHardwareTaintLattice:
     def __init__(self):
-        dylib_path = os.path.join(os.path.dirname(__file__), "..", "..", "native", "libxoras_taint_lattice.dylib")
-        if not os.path.exists(dylib_path):
-            dylib_path = os.path.join(os.path.dirname(__file__), "libxoras_taint_lattice.dylib")
+        dylib_path = _native_library_path()
 
         if os.path.exists(dylib_path):
             self.lib = ctypes.CDLL(dylib_path)
@@ -45,7 +63,7 @@ class NativeHardwareTaintLattice:
     def eval_native_taint(self, source_id: str, raw_payload: str) -> dict:
         """Evaluates payload via native C dynamic library."""
         if not self.has_native:
-            return {"success": False, "error": "Native library libxoras_taint_lattice.dylib not found"}
+            return {"success": False, "error": f"Native library {_native_library_name()} not found"}
 
         pkt = self.lib.create_candidate_packet(source_id.encode("utf-8"), raw_payload.encode("utf-8"))
         res = self.lib.evaluate_taint_promotion(ctypes.byref(pkt))

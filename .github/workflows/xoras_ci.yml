@@ -35,6 +35,10 @@ jobs:
           # exit-zero treats all errors as warnings.
           flake8 xoras --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
 
+      - name: Build native taint lattice for this platform
+        run: |
+          cc -O2 -shared -fPIC native/xoras_native_taint_lattice.c -o native/libxoras_taint_lattice.so
+
       - name: Run Test Suite
         run: |
           pytest tests/ -v

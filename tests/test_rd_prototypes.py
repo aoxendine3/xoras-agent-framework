@@ -74,7 +74,7 @@ def test_native_c_hardware_taint_lattice():
     from xoras.rd_prototypes.native_taint_bridge import NativeHardwareTaintLattice
     bridge = NativeHardwareTaintLattice()
     if not bridge.has_native:
-        pytest.skip("Native C dylib (libxoras_taint_lattice.dylib) not compiled for this platform")
+        pytest.skip("Native taint-lattice library not built for this platform (see native/)")
     
     pass_res = bridge.eval_native_taint("user_101", "echo 'hello native'")
     assert pass_res["is_promoted"] is True

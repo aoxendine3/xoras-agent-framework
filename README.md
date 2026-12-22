@@ -4,10 +4,9 @@
 
 [![PyPI Version](https://img.shields.io/pypi/v/xoras-agent-framework.svg?color=blue)](https://pypi.org/project/xoras-agent-framework/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![MTPO Concurrency](https://img.shields.io/badge/MTPO-17.39M%20ops%2Fsec-blue.svg)](https://aoxendine3.github.io/mtpo/)
-[![Hot-Spot p99](https://img.shields.io/badge/hot--spot%20p99-2.0%20%C2%B5s-emerald.svg)](https://raw.githubusercontent.com/aoxendine3/mtpo/main/VERIFICATION_RECEIPT.md)
-[![AST Security](https://img.shields.io/badge/AST%20Security-100%25%20PASSED-brightgreen.svg)](#ast-static-security-gating)
-[![Build](https://img.shields.io/badge/tests-passing-brightgreen.svg)](#testing)
+[![MTPO Concurrency](https://img.shields.io/badge/MTPO-17.39M%20ops%2Fsec-blue.svg)](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md)
+[![Hot-Spot p99](https://img.shields.io/badge/hot--spot%20p99-2.0%20%C2%B5s-emerald.svg)](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md)
+[![CI](https://github.com/aoxendine3/xoras-agent-framework/actions/workflows/xoras_ci.yml/badge.svg)](https://github.com/aoxendine3/xoras-agent-framework/actions/workflows/xoras_ci.yml)
 
 **XORAS Agentic Environment & Governance Framework** is an enterprise-grade multi-agent runtime, dynamic AST security scanner, lock-free concurrency engine (**MTPO**), and cryptographic provenance platform developed by **XORAS Systems LLC**.
 
@@ -16,10 +15,8 @@
 ## 🌐 Live Verified Proving Grounds
 
 * **🛡️ UPGP v5.0 Proving Ground**: [https://aoxendine3.github.io/upgp-proving-ground/](https://aoxendine3.github.io/upgp-proving-ground/)
-* **⚡ MTPO Concurrency Engine**: [https://aoxendine3.github.io/mtpo/](https://aoxendine3.github.io/mtpo/)
-* **🪐 MARS Reasoning Structure**: [https://aoxendine3.github.io/mars/](https://aoxendine3.github.io/mars/)
-* **📐 REASONS Semantic Canvas**: [https://aoxendine3.github.io/reasons/](https://aoxendine3.github.io/reasons/)
-* **📜 Raw Physical Silicon Receipt**: [https://raw.githubusercontent.com/aoxendine3/mtpo/main/VERIFICATION_RECEIPT.md](https://raw.githubusercontent.com/aoxendine3/mtpo/main/VERIFICATION_RECEIPT.md)
+* **⚡ MTPO Concurrency Engine**: lock-free concurrency core (private; figures below are from its published receipt)
+* **📜 Raw Physical Silicon Receipt**: [docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md)
 
 ---
 
@@ -93,7 +90,7 @@ All concurrency rates and rollback latencies are verified on physical hardware:
 - **Full Swarm Rollback**: 128 speculative steps reverted in **0.875 µs on-core CPU time**.
 - **Formal Confluence**: Z3 returns `unsat` in 0.002s for Saga inverse reduction.
 
-See [`VERIFICATION_RECEIPT.md`](https://raw.githubusercontent.com/aoxendine3/mtpo/main/VERIFICATION_RECEIPT.md) for full physical receipts.
+See [`VERIFICATION_RECEIPT.md`](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md) for full physical receipts.
 
 ---
 
