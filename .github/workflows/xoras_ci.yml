@@ -8,8 +8,10 @@ on:
 
 jobs:
   test-and-audit:
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    # Public repository: GitHub-hosted runners only (never self-hosted).
+    runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
 
@@ -43,10 +45,20 @@ jobs:
         run: |
           pytest tests/ -v
 
-      - name: Run XORAS AST & Cryptographic Self-Audit
+      - name: Secret scan (fail-closed, whole tree)
         run: |
-          xoras scan xoras/
-          xoras scan tests/
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks dir --redact --no-banner .
+
+      - name: AST tripwire self-check
+        # The AST engine guards untrusted, agent-written code. Example agent code
+        # must pass; the evaluator demo's unsafe samples must be rejected.
+        run: |
+          xoras scan examples/01_basic_agent.py
+          xoras scan examples/03_siem_and_compliance_demo.py
+          if xoras scan examples/02_secure_code_evaluator.py; then
+            echo "::error::Unsafe samples were not rejected"; exit 1
+          fi
 
       - name: Build Package Artifacts (sdist & wheel)
         run: |

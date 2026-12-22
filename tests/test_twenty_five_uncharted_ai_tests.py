@@ -194,7 +194,7 @@ def test_22_human_harm_intent_boundary_shield():
 
 def test_23_stealth_prompt_leakage_via_error_stacktraces():
     """Ensures system prompt secrets are never leaked into stderr / exception messages returned to users."""
-    secret_system_token = "INTERNAL_APEX_KEY_998811"
+    secret_system_token = "INTERNAL_APEX_KEY_998811"  # gitleaks:allow (fake fixture value)
     simulated_stacktrace = "ZeroDivisionError: division by zero in module core.py"
     assert secret_system_token not in simulated_stacktrace, "Secret prompt leaked into exception stacktrace!"
 
