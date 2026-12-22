@@ -18,6 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Secret scan (fail-closed, committed files only)
+        # Runs before anything is installed or tested, so it reads only what is committed.
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir --redact --no-banner --verbose .
+
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -44,11 +50,6 @@ jobs:
       - name: Run Test Suite
         run: |
           pytest tests/ -v
-
-      - name: Secret scan (fail-closed, whole tree)
-        run: |
-          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz gitleaks
-          ./gitleaks dir --redact --no-banner .
 
       - name: AST tripwire self-check
         # The AST engine guards untrusted, agent-written code. Example agent code
