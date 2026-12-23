@@ -10,6 +10,17 @@
 
 **XORAS Agentic Environment & Governance Framework** is an enterprise-grade multi-agent runtime, dynamic AST security scanner, lock-free concurrency engine (**MTPO**), and cryptographic provenance platform developed by **XORAS Systems LLC**.
 
+**In one minute:** install it, then scan agent-written code before you run it.
+
+```bash
+pip install xoras-agent-framework
+xoras scan my_agent_script.py   # exits non-zero if it finds eval/exec, shell=True or leaked secrets
+```
+
+Every agent step can also be recorded as a signed trace receipt and chained into a Merkle DAG, so
+an audit can show exactly what an agent did and in what order. The examples below run as written
+against the PyPI package.
+
 ---
 
 ## 🌐 Live Verified Proving Grounds
@@ -84,9 +95,11 @@ xoras run my_agent_script.py
 
 ## Physical Hardware Verification (Apple Silicon M4)
 
-All concurrency rates and rollback latencies are verified on physical hardware:
+These figures come from the native MTPO engine's published receipt, measured on an Apple Silicon M4.
+They describe that engine under the stated workloads; the pure-Python `HexCellRing` shipped in this
+package is a reference implementation and is slower:
 - **POSIX Shared Memory**: 9.20 MB buffer mapped via `shm_open` + `mmap` with `MAP_SHARED`.
-- **Throughput**: 7.98M ops/sec sustained under concurrent multi-agent writes.
+- **Throughput**: 17.39M ops/sec without contention; 7.98M ops/sec sustained in the shared-memory Merkle lattice under concurrent multi-agent writes.
 - **Full Swarm Rollback**: 128 speculative steps reverted in **0.875 µs on-core CPU time**.
 - **Formal Confluence**: Z3 returns `unsat` in 0.002s for Saga inverse reduction.
 

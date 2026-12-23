@@ -15,6 +15,14 @@
   independent.
 - Project links list the repository, issue tracker and this changelog first.
 - The README title no longer carries a version number, so it can't fall behind a release.
+- The PyPI summary says plainly what the package does, and the keywords include the terms people
+  search for (`ai-agents`, `llm`, `agent-security`, `audit-trail`, `code-scanning`).
+- The README opens with a one-minute example, says the code examples run as written, and states
+  that the benchmark figures come from the native MTPO engine, not the pure-Python reference
+  `HexCellRing` in this package. The two throughput figures it quoted are now both labelled with
+  their workloads.
+- `logs/xoras_agent_traces.jsonl` is no longer tracked: the runtime and the test suite write to it,
+  so every test run left the repository modified.
 
 ### Added
 - `scripts/check_dist.py`: checks built wheels and sdists, and fails if they install anything

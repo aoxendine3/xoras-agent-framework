@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "xoras-agent-framework"
 version = "2.4.5"
-description = "Enterprise Multi-Agent Runtime, MTPO Lock-Free Concurrency & AST Security Governance Framework"
+description = "Governed runtime for AI agents: AST security scanning of agent code, signed trace receipts, and a tamper-evident Merkle DAG of agent decisions."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -29,6 +29,11 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 keywords = [
+    "ai-agents",
+    "llm",
+    "agent-security",
+    "audit-trail",
+    "code-scanning",
     "multi-agent",
     "governance",
     "mtpo",
