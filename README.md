@@ -1,14 +1,12 @@
 # XORAS Agentic Environment & Governance Framework
 
-![XORAS Hero Banner](docs/assets/xoras_hero_banner.jpg)
+![XORAS: xoras scan rejecting agent code that calls subprocess with shell=True](docs/assets/xoras_banner.svg)
 
 [![PyPI Version](https://img.shields.io/pypi/v/xoras-agent-framework.svg?color=blue)](https://pypi.org/project/xoras-agent-framework/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![MTPO Concurrency](https://img.shields.io/badge/MTPO-17.39M%20ops%2Fsec-blue.svg)](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md)
-[![Hot-Spot p99](https://img.shields.io/badge/hot--spot%20p99-2.0%20%C2%B5s-emerald.svg)](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md)
 [![CI](https://github.com/aoxendine3/xoras-agent-framework/actions/workflows/xoras_ci.yml/badge.svg)](https://github.com/aoxendine3/xoras-agent-framework/actions/workflows/xoras_ci.yml)
 
-**XORAS Agentic Environment & Governance Framework** is an enterprise-grade multi-agent runtime, dynamic AST security scanner, lock-free concurrency engine (**MTPO**), and cryptographic provenance platform developed by **XORAS Systems LLC**.
+**XORAS Agentic Environment & Governance Framework** is a multi-agent runtime, AST security scanner, lock-free concurrency engine (**MTPO**), and cryptographic provenance platform developed by **XORAS Systems LLC**.
 
 **In one minute:** install it, then scan agent-written code before you run it.
 
@@ -37,9 +35,9 @@ against the PyPI package.
 - **🔄 Deterministic 3-Phase Saga Undo**: Reverse speculative agent failures via algebraic inverse rollbacks ($\Delta_B^{-1} \circ \Delta_B \equiv \text{id}$ proved confluent in Z3 `AUFBV`). 128-step swarm rollbacks complete in **0.875 µs on-core CPU time**.
 - **📜 Context Lineage Merkle DAG Engine**: Cryptographically anchors every agent deliberation and state transition into content-addressed DAG nodes with dynamic tip-root calculation and zero-state-pollution quarantine (`ContextLineageDAGEngine`).
 - **🛡️ AST Static Security Gating (`env-integrity-sentry`)**: Real-time Abstract Syntax Tree parsing and secret scanning that intercepts dangerous code injections (`eval`, `exec`, `subprocess shell=True`) and credential leaks prior to execution.
-- **🔏 Cryptographic Trace Receipts (`xoras.evidence.v1`)**: Every agent state transition and tool invocation generates an Ed25519 / HMAC SHA-256 signed JSON-L trace receipt for 100% zero-falsification audit trails.
+- **🔏 Cryptographic Trace Receipts (`xoras.evidence.v1`)**: Every agent state transition and tool invocation generates an Ed25519 / HMAC SHA-256 signed JSON-L trace receipt, so any later edit to the audit trail shows up when it is checked.
 - **📊 Enterprise SIEM & Log Exporters**: Formatted log streaming plugins for **Datadog**, **Splunk**, **Elasticsearch**, and **Syslog**.
-- **⚖️ Automated SOC2 & ISO 27001 AI Compliance Auditor**: Built-in compliance auditor (`SOC2ComplianceAuditor`) that evaluates trace receipts and issues automated audit certificates.
+- **⚖️ Compliance checks guided by SOC 2 and ISO 27001** (`SOC2ComplianceAuditor`): reviews trace receipts against controls drawn from those standards and writes a report of what passed and what didn't.
 
 ---
 
@@ -74,7 +72,7 @@ from xoras import ContextLineageDAGEngine
 dag = ContextLineageDAGEngine()
 
 # Commit genesis and child nodes
-ok, hash1, _ = dag.commit("genesis", [], {"model": "claude-3-5-sonnet", "action": "PLAN"})
+ok, hash1, _ = dag.commit("genesis", [], {"model": "your-model", "action": "PLAN"})
 ok, hash2, _ = dag.commit("step_1", ["genesis"], {"action": "RESEARCH", "data": "retrieved"})
 
 print("Dynamic Merkle Root:", dag.get_dynamic_merkle_root())
@@ -95,6 +93,9 @@ xoras run my_agent_script.py
 
 ## Physical Hardware Verification (Apple Silicon M4)
 
+[![MTPO Concurrency](https://img.shields.io/badge/MTPO-17.39M%20ops%2Fsec-blue.svg)](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md)
+[![Hot-Spot p99](https://img.shields.io/badge/hot--spot%20p99-2.0%20%C2%B5s-emerald.svg)](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md)
+
 These figures come from the native MTPO engine's published receipt, measured on an Apple Silicon M4.
 They describe that engine under the stated workloads; the pure-Python `HexCellRing` shipped in this
 package is a reference implementation and is slower:
@@ -104,6 +105,16 @@ package is a reference implementation and is slower:
 - **Formal Confluence**: Z3 returns `unsat` in 0.002s for Saga inverse reduction.
 
 See [`VERIFICATION_RECEIPT.md`](docs/benchmarks/MTPO_VERIFICATION_RECEIPT.md) for full physical receipts.
+
+---
+
+## Standards we hold ourselves to
+
+XORAS is not certified under SOC 2, ISO 27001 or any other standard. Certification comes from an
+accredited auditor, and we haven't been through one. We use those standards as the bar we build
+and test against: every check in this package exists because we tried to break it, fixed what
+broke, and kept going until we couldn't break it anymore. The test suite, the release checks and
+the CI pipeline are where that work lives, and anyone can run them.
 
 ---
 

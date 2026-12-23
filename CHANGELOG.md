@@ -21,6 +21,12 @@
   that the benchmark figures come from the native MTPO engine, not the pure-Python reference
   `HexCellRing` in this package. The two throughput figures it quoted are now both labelled with
   their workloads.
+- The README banner is a new image built from the scanner's real output. The two earlier
+  AI-generated images, whose text was garbled, are kept in `docs/assets/legacy/`.
+- The performance badges moved from the top of the README to the benchmarks section.
+- The compliance wording no longer says the package issues audit certificates. A new section says
+  plainly that XORAS is not certified, and that SOC 2 and ISO 27001 are the standards we test against.
+- Development status is Beta, not Production/Stable.
 - `logs/xoras_agent_traces.jsonl` is no longer tracked: the runtime and the test suite write to it,
   so every test run left the repository modified.
 
