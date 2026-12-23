@@ -1,4 +1,4 @@
-# XORAS Agentic Environment & Governance Framework v2.4.0
+# XORAS Agentic Environment & Governance Framework
 
 ![XORAS Hero Banner](docs/assets/xoras_hero_banner.jpg)
 

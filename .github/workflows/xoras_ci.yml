@@ -64,3 +64,9 @@ jobs:
       - name: Build Package Artifacts (sdist & wheel)
         run: |
           python -m build
+
+      - name: Check the built packages (fail-closed)
+        # Rejects a wheel that installs anything besides `xoras`, ships the
+        # in-package test copies, or carries metadata that disagrees with pyproject.toml.
+        run: |
+          python scripts/check_dist.py dist
