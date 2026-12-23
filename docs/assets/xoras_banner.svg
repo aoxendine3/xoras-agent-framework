@@ -1,40 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="t d">
-  <title id="t">XORAS Agent Framework</title>
-  <desc id="d">The xoras scan command rejecting agent code that calls subprocess with shell=True, exit code 2.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
+  <title id="t">XORAS Sentry</title>
+  <desc id="d">Lines of agent-written code flow into the XORAS Sentry gate. Unsafe calls such as eval, subprocess with shell=True and a leaked key are stopped; safe code passes through into a hash-chained trail of signed receipts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/>
+      <stop offset="1" stop-color="#0d1424"/>
+    </linearGradient>
+    <linearGradient id="gate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1b2438" stroke-width="1"/>
+    </pattern>
+  </defs>
   <style>
     .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .mono { font-family: "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 17px; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
   </style>
-  <rect width="1280" height="560" fill="#0d1117"/>
 
-  <text x="64" y="118" class="sans" font-size="64" font-weight="700" fill="#f0f6fc" letter-spacing="2">XORAS</text>
-  <text x="64" y="160" class="sans" font-size="24" fill="#8b949e">Agent framework</text>
-  <text x="64" y="236" class="sans" font-size="22" fill="#c9d1d9">Scan agent-written code</text>
-  <text x="64" y="266" class="sans" font-size="22" fill="#c9d1d9">before it runs.</text>
-  <text x="64" y="326" class="sans" font-size="18" fill="#8b949e">Signed trace receipts.</text>
-  <text x="64" y="354" class="sans" font-size="18" fill="#8b949e">A tamper-evident record</text>
-  <text x="64" y="382" class="sans" font-size="18" fill="#8b949e">of every agent step.</text>
-  <text x="64" y="476" class="mono" fill="#58a6ff">pip install xoras-agent-framework</text>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)" opacity="0.6"/>
 
-  <g transform="translate(440 56)">
-    <rect width="776" height="448" rx="10" fill="#161b22" stroke="#30363d"/>
-    <circle cx="24" cy="22" r="6" fill="#ff5f56"/>
-    <circle cx="44" cy="22" r="6" fill="#ffbd2e"/>
-    <circle cx="64" cy="22" r="6" fill="#27c93f"/>
-    <line x1="0" y1="44" x2="776" y2="44" stroke="#30363d"/>
-    <g class="mono">
-      <text x="24" y="82" fill="#8b949e">$ <tspan fill="#f0f6fc">xoras scan agent_tool.py</tspan></text>
-      <text x="24" y="122" fill="#c9d1d9">--- AST SCAN REPORT: agent_tool.py ---</text>
-      <text x="24" y="150" fill="#ff7b72" font-weight="700">Status: REJECTED [UNSAFE]</text>
-      <text x="24" y="178" fill="#c9d1d9">Safety Score: 0.0% | AST Nodes Analyzed: 16</text>
-      <text x="24" y="206" fill="#c9d1d9">Violations Detected:</text>
-      <text x="24" y="234" fill="#ffa657"> - Line 1: Process spawning via subprocess is restricted.</text>
-      <text x="24" y="262" fill="#ffa657"> - Line 4: Subprocess invocation with shell=True is</text>
-      <text x="24" y="286" fill="#ffa657">   restricted under XORAS AST policy.</text>
-      <text x="24" y="314" fill="#ffa657"> - Line 4: Process spawning via subprocess is restricted.</text>
-      <text x="24" y="354" fill="#c9d1d9">Scanned 1 file(s). Total Violations: 3</text>
-      <text x="24" y="394" fill="#8b949e">$ <tspan fill="#f0f6fc">echo $?</tspan></text>
-      <text x="24" y="422" fill="#ff7b72">2</text>
+  <!-- title block -->
+  <text x="72" y="150" class="sans" font-size="92" font-weight="800" fill="#f8fafc" letter-spacing="6">XORAS</text>
+  <text x="76" y="204" class="sans" font-size="40" font-weight="300" fill="url(#gate)" letter-spacing="14">SENTRY</text>
+  <text x="76" y="268" class="sans" font-size="22" fill="#cbd5e1">Every line an agent writes</text>
+  <text x="76" y="298" class="sans" font-size="22" fill="#cbd5e1">is checked before it runs.</text>
+  <text x="76" y="560" class="mono" font-size="18" fill="#5eead4">$ pip install xoras-agent-framework</text>
+
+  <!-- incoming code lines -->
+  <g class="mono" font-size="15">
+    <g fill="#94a3b8">
+      <text x="470" y="186">plan = agent.think(goal)</text>
+      <text x="470" y="250">data = json.loads(reply)</text>
+      <text x="470" y="378">report = summarize(data)</text>
+    </g>
+    <g fill="#fda4af">
+      <text x="470" y="218">eval(user_input)</text>
+      <text x="470" y="314">run(cmd, shell=True)</text>
+      <text x="470" y="346">KEY = "AKIA…"</text>
+      <text x="470" y="282">exec(payload)</text>
     </g>
   </g>
+  <g stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M688 181 H760" stroke="#334155"/>
+    <path d="M688 245 H760" stroke="#334155"/>
+    <path d="M688 373 H760" stroke="#334155"/>
+    <path d="M626 213 H760" stroke="#7f1d1d"/>
+    <path d="M600 277 H760" stroke="#7f1d1d"/>
+    <path d="M660 309 H760" stroke="#7f1d1d"/>
+    <path d="M610 341 H760" stroke="#7f1d1d"/>
+  </g>
+
+  <!-- the gate -->
+  <circle cx="800" cy="278" r="170" fill="url(#halo)"/>
+  <path d="M800 118 L870 158 L870 398 L800 438 L730 398 L730 158 Z" fill="#0b1220" stroke="url(#gate)" stroke-width="3" filter="url(#glow)"/>
+  <!-- AST tree inside the gate -->
+  <g stroke="#5eead4" stroke-width="1.6" fill="none" opacity="0.9">
+    <path d="M800 190 L770 240 M800 190 L830 240 M770 240 L756 290 M770 240 L784 290 M830 240 L816 290 M830 240 L844 290 M784 290 L776 336 M784 290 L794 336 M844 290 L836 336 M844 290 L852 336"/>
+  </g>
+  <g fill="#5eead4">
+    <circle cx="800" cy="190" r="6"/>
+    <circle cx="770" cy="240" r="5"/><circle cx="830" cy="240" r="5"/>
+    <circle cx="756" cy="290" r="4"/><circle cx="784" cy="290" r="4"/>
+    <circle cx="816" cy="290" r="4"/><circle cx="844" cy="290" r="4"/>
+    <circle cx="776" cy="336" r="3"/><circle cx="794" cy="336" r="3"/>
+    <circle cx="836" cy="336" r="3"/><circle cx="852" cy="336" r="3"/>
+  </g>
+  <circle cx="844" cy="290" r="9" fill="none" stroke="#fb7185" stroke-width="2" filter="url(#glow)"/>
+  <text x="800" y="472" text-anchor="middle" class="mono" font-size="13" fill="#64748b" letter-spacing="3">AST GATE</text>
+
+  <!-- blocked marks at the gate wall -->
+  <g stroke="#fb7185" stroke-width="3" stroke-linecap="round" filter="url(#glow)">
+    <path d="M720 205 l14 14 m0 -14 l-14 14"/>
+    <path d="M720 269 l14 14 m0 -14 l-14 14"/>
+    <path d="M720 301 l14 14 m0 -14 l-14 14"/>
+    <path d="M720 333 l14 14 m0 -14 l-14 14"/>
+  </g>
+
+  <!-- passed flow into receipt chain -->
+  <g stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M872 278 C 920 278, 930 200, 972 200"/>
+    <path d="M872 278 H 972"/>
+    <path d="M872 278 C 920 278, 930 356, 972 356"/>
+  </g>
+  <g class="mono" font-size="12">
+    <g transform="translate(972 172)">
+      <rect width="232" height="56" rx="8" fill="#0f1b2d" stroke="#2dd4bf" stroke-opacity="0.6"/>
+      <text x="14" y="23" fill="#5eead4">receipt #41  ✓ signed</text>
+      <text x="14" y="42" fill="#64748b">sha256 9f2c…a41e</text>
+    </g>
+    <g transform="translate(972 250)">
+      <rect width="232" height="56" rx="8" fill="#0f1b2d" stroke="#2dd4bf" stroke-opacity="0.6"/>
+      <text x="14" y="23" fill="#5eead4">receipt #42  ✓ signed</text>
+      <text x="14" y="42" fill="#64748b">prev 9f2c…a41e</text>
+    </g>
+    <g transform="translate(972 328)">
+      <rect width="232" height="56" rx="8" fill="#0f1b2d" stroke="#2dd4bf" stroke-opacity="0.6"/>
+      <text x="14" y="23" fill="#5eead4">receipt #43  ✓ signed</text>
+      <text x="14" y="42" fill="#64748b">prev 3b70…c19d</text>
+    </g>
+  </g>
+  <g stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.6">
+    <path d="M1088 228 V250"/>
+    <path d="M1088 306 V328"/>
+  </g>
+  <text x="1088" y="420" text-anchor="middle" class="mono" font-size="13" fill="#64748b" letter-spacing="3">TAMPER-EVIDENT TRAIL</text>
+
+  <!-- footer -->
+  <text x="1208" y="560" text-anchor="end" class="sans" font-size="16" fill="#64748b">blocks eval · exec · shell=True · leaked keys</text>
 </svg>

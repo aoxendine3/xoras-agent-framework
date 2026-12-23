@@ -1,6 +1,6 @@
 # XORAS Agentic Environment & Governance Framework
 
-![XORAS: xoras scan rejecting agent code that calls subprocess with shell=True](docs/assets/xoras_banner.svg)
+![XORAS Sentry: agent-written code flows through an AST gate; eval, exec, shell=True and leaked keys are stopped, safe code passes into a chain of signed receipts](docs/assets/xoras_banner.svg)
 
 [![PyPI Version](https://img.shields.io/pypi/v/xoras-agent-framework.svg?color=blue)](https://pypi.org/project/xoras-agent-framework/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)

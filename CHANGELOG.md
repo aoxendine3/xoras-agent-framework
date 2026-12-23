@@ -21,7 +21,7 @@
   that the benchmark figures come from the native MTPO engine, not the pure-Python reference
   `HexCellRing` in this package. The two throughput figures it quoted are now both labelled with
   their workloads.
-- The README banner is a new image built from the scanner's real output. The two earlier
+- The README banner is a new image of the XORAS Sentry gate: unsafe calls stopped, safe code passing into signed receipts. The two earlier
   AI-generated images, whose text was garbled, are kept in `docs/assets/legacy/`.
 - The performance badges moved from the top of the README to the benchmarks section.
 - The compliance wording no longer says the package issues audit certificates. A new section says
