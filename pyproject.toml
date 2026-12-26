@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=84.2.1"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -12,8 +12,8 @@ license-files = ["LICENSE"]
 authors = [{ name = "XORAS Systems LLC", email = "engineering@xoras.ai" }]
 requires-python = ">=3.9"
 dependencies = [
-    "pyyaml>=6.0.5",
-    "cryptography>=51.0.1",
+    "pyyaml>=6.0",
+    "cryptography>=41.0.0",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
