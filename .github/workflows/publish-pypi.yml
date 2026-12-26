@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-and-publish:
     name: Build & Publish via PyPI OIDC Trusted Publishing
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     environment:
       name: pypi
       url: https://pypi.org/p/xoras-agent-framework
@@ -31,6 +31,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip build
           python -m build
+
+      - name: Check the built packages before publishing (fail-closed)
+        run: python scripts/check_dist.py dist
 
       - name: Publish to PyPI via OIDC (Zero API Tokens, PEP 740 Attestations)
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.12.4

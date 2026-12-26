@@ -8,8 +8,10 @@ on:
 
 jobs:
   test-and-audit:
+    # Public repository: GitHub-hosted runners only (never self-hosted).
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
 
@@ -35,15 +37,30 @@ jobs:
           # exit-zero treats all errors as warnings.
           flake8 xoras --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
 
+      - name: Build native taint lattice for this platform
+        run: |
+          cc -O2 -shared -fPIC native/xoras_native_taint_lattice.c -o native/libxoras_taint_lattice.so
+
       - name: Run Test Suite
         run: |
           pytest tests/ -v
 
-      - name: Run XORAS AST & Cryptographic Self-Audit
+      - name: AST tripwire self-check
+        # The AST engine guards untrusted, agent-written code. Example agent code
+        # must pass; the evaluator demo's unsafe samples must be rejected.
         run: |
-          xoras scan xoras/
-          xoras scan tests/
+          xoras scan examples/01_basic_agent.py
+          xoras scan examples/03_siem_and_compliance_demo.py
+          if xoras scan examples/02_secure_code_evaluator.py; then
+            echo "::error::Unsafe samples were not rejected"; exit 1
+          fi
 
       - name: Build Package Artifacts (sdist & wheel)
         run: |
           python -m build
+
+      - name: Check the built packages (fail-closed)
+        # Rejects a wheel that installs anything besides `xoras`, ships the
+        # in-package test copies, or carries metadata that disagrees with pyproject.toml.
+        run: |
+          python scripts/check_dist.py dist

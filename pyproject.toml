@@ -1,29 +1,39 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "xoras-agent-framework"
-version = "2.4.4"
-description = "Enterprise Multi-Agent Runtime, MTPO Lock-Free Concurrency & AST Security Governance Framework"
+version = "2.4.5"
+description = "Governed runtime for AI agents: AST security scanning of agent code, signed trace receipts, and a tamper-evident Merkle DAG of agent decisions."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "XORAS Systems LLC", email = "engineering@xoras.ai" }]
 requires-python = ">=3.9"
 dependencies = [
-    "pyyaml>=6.0",
-    "cryptography>=41.0.0",
+    "pyyaml>=6.0.5",
+    "cryptography>=51.0.1",
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Topic :: Security",
     "Topic :: System :: Distributed Computing",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
 ]
 keywords = [
+    "ai-agents",
+    "llm",
+    "agent-security",
+    "audit-trail",
+    "code-scanning",
     "multi-agent",
     "governance",
     "mtpo",
@@ -36,15 +46,22 @@ keywords = [
 ]
 
 [project.urls]
+Repository = "https://github.com/aoxendine3/xoras-agent-framework"
+Issues = "https://github.com/aoxendine3/xoras-agent-framework/issues"
+Changelog = "https://github.com/aoxendine3/xoras-agent-framework/blob/main/CHANGELOG.md"
 Homepage = "https://aoxendine3.github.io/upgp-proving-ground/"
 "MTPO Concurrency" = "https://aoxendine3.github.io/mtpo/"
 "MARS Reasoning" = "https://aoxendine3.github.io/mars/"
 "REASONS Canvas" = "https://aoxendine3.github.io/reasons/"
 "Verification Receipt" = "https://raw.githubusercontent.com/aoxendine3/mtpo/main/VERIFICATION_RECEIPT.md"
-Repository = "https://github.com/aoxendine3/xoras-agent-framework"
 
 [project.scripts]
 xoras = "xoras.cli:main"
 
+# Ship only the library. Without `include`, setuptools also packaged the repo's
+# top-level `tests/` and `examples/` folders and installed them into users'
+# site-packages as packages named `tests` and `examples`.
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["xoras", "xoras.*"]
+exclude = ["xoras.tests", "xoras.tests.*"]

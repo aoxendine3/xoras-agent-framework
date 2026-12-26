@@ -15,10 +15,12 @@ class XORASSerpAPIClient:
             self.api_key = api_key
         else:
             # Fallback to system environment config
-            self.api_key = os.environ.get("SERPAPI_API_KEY", "e9978d7e19db5418e9a11815286be53af5a0a69675b1160c306c2636b667387e")
+            self.api_key = os.environ.get("SERPAPI_API_KEY", "")
 
     def search(self, query: str, engine: str = "google", **kwargs) -> Dict[str, Any]:
         """Executes a structured search query via SerpAPI."""
+        if not self.api_key:
+            raise RuntimeError("SerpAPI key missing: pass api_key or set SERPAPI_API_KEY")
         params = {
             "engine": engine,
             "q": query,
