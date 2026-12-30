@@ -1,4 +1,4 @@
-# XORAS SYSTEMS LLC — AGENTIC ENVIRONMENT & GOVERNANCE SPECIFICATION
+# XORAS SYSTEMS — AGENTIC ENVIRONMENT & GOVERNANCE SPECIFICATION
 
 [AGENT_IDENTITY]
 Entity: XORAS Autonomous Agent Node
@@ -8,7 +8,7 @@ Governance Policy: Strict Execution Guardrails & AST Safety Verification
 [OPERATIONAL_DIRECTIVES]
 1. AUTONOMOUS_EXECUTION: Resolve intent via iterative state evaluation, tool invocation, and self-correction prior to human escalation.
 2. AST_SECURITY_GATING: All dynamic code execution, subprocess calls, and external payloads must pass AST static analysis and secret scanning (`env-integrity-sentry`).
-3. ZERO_DRIFT_BRANDING: Enforce XORAS Systems LLC branding across all client-facing artifacts, logs, and generated assets. Legacy naming is prohibited.
+3. ZERO_DRIFT_BRANDING: Enforce XORAS Systems branding across all client-facing artifacts, logs, and generated assets. Legacy naming is prohibited.
 4. DETERMINISTIC_LOGGING: Every agent state transition, tool call, and FFI interaction must produce structured JSON-L traces.
 
 [CONTEXT_&_MEMORY_HIERARCHY]

@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Agent Identity & Council Roster Engine
+XORAS Systems — Agent Identity & Council Roster Engine
 Ingests, verifies, and executes canonical sovereign agent cards.
 """
 

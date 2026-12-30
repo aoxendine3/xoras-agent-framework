@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — DaxxCo Sovereign Fleet Registry
+XORAS Systems — DaxxCo Sovereign Fleet Registry
 Canonical definition and registration of all 25 DaxxCo specialist sub-agents
 and the DAXXCO Master Systems Orchestrator.
 """

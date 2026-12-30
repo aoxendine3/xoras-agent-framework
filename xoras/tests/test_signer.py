@@ -10,7 +10,7 @@ def test_evidence_receipt_signing_and_verification():
     receipt = signer.sign_receipt("Engineer", "file_write", payload, "SUCCESS")
     
     assert receipt.version == "xoras.evidence.v1"
-    assert receipt.organization == "XORAS Systems LLC"
+    assert receipt.organization == "XORAS Systems"
     assert receipt.status == "SUCCESS"
     assert receipt.signature is not None
     

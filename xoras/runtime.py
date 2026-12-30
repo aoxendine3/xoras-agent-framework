@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Agentic Runtime Harness
+XORAS Systems — Agentic Runtime Harness
 Manages agent execution loops, AST security verification, tool orchestration, and cryptographic trace receipts.
 """
 

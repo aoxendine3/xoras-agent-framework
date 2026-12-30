@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — CLI Tooling Entrypoint (xoras-cli)
+XORAS Systems — CLI Tooling Entrypoint (xoras-cli)
 Command line interface for initializing environments, running AST security scans, and serving web dashboards.
 """
 
@@ -17,7 +17,7 @@ from .ast_security import ASTSecurityEngine
 from .runtime import XORASAgentEnvironment
 from .orchestrator import SwarmOrchestrator
 
-DEFAULT_RULES = """# XORAS SYSTEMS LLC — AGENTIC ENVIRONMENT & GOVERNANCE SPECIFICATION
+DEFAULT_RULES = """# XORAS SYSTEMS — AGENTIC ENVIRONMENT & GOVERNANCE SPECIFICATION
 
 [AGENT_IDENTITY]
 Entity: XORAS Autonomous Agent Node
@@ -27,12 +27,12 @@ Governance Policy: Strict Execution Guardrails & AST Safety Verification
 [OPERATIONAL_DIRECTIVES]
 1. AUTONOMOUS_EXECUTION: Resolve intent via iterative state evaluation, tool invocation, and self-correction prior to human escalation.
 2. AST_SECURITY_GATING: All dynamic code execution, subprocess calls, and external payloads must pass AST static analysis and secret scanning (`env-integrity-sentry`).
-3. ZERO_DRIFT_BRANDING: Enforce XORAS Systems LLC branding across all client-facing artifacts, logs, and generated assets. Legacy naming is prohibited.
+3. ZERO_DRIFT_BRANDING: Enforce XORAS Systems branding across all client-facing artifacts, logs, and generated assets. Legacy naming is prohibited.
 4. DETERMINISTIC_LOGGING: Every agent state transition, tool call, and FFI interaction must produce structured JSON-L traces.
 """
 
 DEFAULT_ENV_YAML = """version: "2.0.0"
-organization: "XORAS Systems LLC"
+organization: "XORAS Systems"
 runtime:
   environment_type: "agentic-sandbox"
   concurrency_limit: 8
@@ -185,7 +185,7 @@ def test_cmd():
     sys.exit(exit_code)
 
 def main():
-    parser = argparse.ArgumentParser(description="XORAS Systems LLC — Agentic Framework CLI")
+    parser = argparse.ArgumentParser(description="XORAS Systems — Agentic Framework CLI")
     subparsers = parser.add_subparsers(dest="command")
 
     # init command

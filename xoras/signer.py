@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Cryptographic Evidence & Trace Signer
+XORAS Systems — Cryptographic Evidence & Trace Signer
 Generates Ed25519 / HMAC SHA-256 verifiable execution receipts (xoras.evidence.v1).
 """
 
@@ -68,7 +68,7 @@ class CryptographicSigner:
         return EvidenceReceipt(
             version="xoras.evidence.v1",
             timestamp=ts,
-            organization="XORAS Systems LLC",
+            organization="XORAS Systems",
             agent_id=agent_id,
             action=action,
             payload_hash=payload_hash,

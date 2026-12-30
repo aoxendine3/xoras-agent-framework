@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Polyglot IPC & WASM Micro-Runtime Sandboxing Bridge
+XORAS Systems — Polyglot IPC & WASM Micro-Runtime Sandboxing Bridge
 Extends AST security gating and trace signing across C++, Rust, Zig, and WASM binary execution interfaces.
 """
 

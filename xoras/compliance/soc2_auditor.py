@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Automated SOC2 & ISO 27001 AI Compliance Auditor
+XORAS Systems — Automated SOC2 & ISO 27001 AI Compliance Auditor
 Evaluates execution logs and cryptographic evidence receipts to generate SOC2 / ISO 27001 compliance audit reports.
 """
 
@@ -22,7 +22,7 @@ class SOC2AuditReport:
     audit_summary: str = ""
 
 class SOC2ComplianceAuditor:
-    def __init__(self, organization: str = "XORAS Systems LLC"):
+    def __init__(self, organization: str = "XORAS Systems"):
         self.organization = organization
 
     def generate_audit_report(self, trace_file: str) -> SOC2AuditReport:
