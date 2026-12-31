@@ -1,5 +1,5 @@
 /*
- * XORAS Systems LLC — Native Polyglot Substrate: Hardware Taint Lattice
+ * XORAS Systems — Native Polyglot Substrate: Hardware Taint Lattice
  * High-performance C core for bare-metal memory bitwise taint tracking and invariant gating.
  * Target: macOS (arm64/x86_64) & Linux (x86_64)
  */

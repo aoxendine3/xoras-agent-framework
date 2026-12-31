@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Multi-Agent Swarm Orchestrator
+XORAS Systems — Multi-Agent Swarm Orchestrator
 Coordinates multi-agent plan generation, execution, AST verification, and audit loops.
 """
 

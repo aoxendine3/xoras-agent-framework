@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Real-Time SerpAPI Integration Module
+XORAS Systems — Real-Time SerpAPI Integration Module
 Provides structured JSON web search across Google, Bing, Baidu, Yandex, Google Scholar, and Google News.
 """
 

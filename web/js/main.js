@@ -1,4 +1,4 @@
-// XORAS Systems LLC — Interactive AST Security Scanner Demo Controller
+// XORAS Systems — Interactive AST Security Scanner Demo Controller
 
 document.addEventListener('DOMContentLoaded', () => {
   const codeEditor = document.getElementById('codeEditor');

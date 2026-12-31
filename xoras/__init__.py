@@ -1,11 +1,11 @@
 """
-XORAS Systems LLC — Agentic Environment & Governance Framework v2.4.0
+XORAS Systems — Agentic Environment & Governance Framework v2.4.0
 Enterprise-grade multi-agent runtime, AST static security gating, MTPO lock-free concurrency,
 Context Lineage Merkle DAG provenance receipts, SIEM exporters, and SOC2 compliance auditing.
 """
 
 __version__ = "2.4.3"
-__author__ = "XORAS Systems LLC"
+__author__ = "XORAS Systems"
 
 from .config import XORASConfig
 from .ast_security import ASTSecurityEngine, ASTScanResult

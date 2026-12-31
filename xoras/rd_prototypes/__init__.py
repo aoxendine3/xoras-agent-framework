@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — R&D Breakthrough Prototype Engine Suite
+XORAS Systems — R&D Breakthrough Prototype Engine Suite
 Working prototypes for the 5 global paper-only AI concepts.
 """
 

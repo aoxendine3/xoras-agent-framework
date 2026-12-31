@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Configuration Schema Parser & Validator
+XORAS Systems — Configuration Schema Parser & Validator
 Loads and validates xoras.env.yaml runtime configurations.
 """
 
@@ -92,7 +92,7 @@ class XORASConfig:
         paths = raw.get("paths", {})
         return cls(
             version=raw.get("version", "2.0.0"),
-            organization=raw.get("organization", "XORAS Systems LLC"),
+            organization=raw.get("organization", "XORAS Systems"),
             runtime=runtime_cfg,
             security=security_cfg,
             swarm=swarm_cfg,

@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Enterprise SIEM & Log Exporter
+XORAS Systems — Enterprise SIEM & Log Exporter
 Formatted log exporter for Datadog, Splunk, Elastic, and Syslog JSON streams.
 """
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# XORAS Systems LLC — Clean & Build Release Helper
+# XORAS Systems — Clean & Build Release Helper
 
 set -e
 

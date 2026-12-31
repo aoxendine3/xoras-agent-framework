@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/aoxendine3/xoras-agent-framework/actions/workflows/xoras_ci.yml/badge.svg)](https://github.com/aoxendine3/xoras-agent-framework/actions/workflows/xoras_ci.yml)
 
-**XORAS Agentic Environment & Governance Framework** is a multi-agent runtime, AST security scanner, lock-free concurrency engine (**MTPO**), and cryptographic provenance platform developed by **XORAS Systems LLC**.
+**XORAS Agentic Environment & Governance Framework** is a multi-agent runtime, AST security scanner, lock-free concurrency engine (**MTPO**), and cryptographic provenance platform developed by **XORAS Systems**.
 
 **In one minute:** install it, then scan agent-written code before you run it.
 

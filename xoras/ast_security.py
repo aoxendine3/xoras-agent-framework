@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — AST Security Engine & Secret Scanner
+XORAS Systems — AST Security Engine & Secret Scanner
 Performs strict Abstract Syntax Tree (AST) static analysis and entropy secret detection.
 
 HONESTY NOTE — THIS IS A TRIPWIRE, NOT A SANDBOX

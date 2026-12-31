@@ -9,7 +9,7 @@ description = "Governed runtime for AI agents: AST security scanning of agent co
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "XORAS Systems LLC", email = "engineering@xoras.ai" }]
+authors = [{ name = "XORAS Systems", email = "engineering@xoras.ai" }]
 requires-python = ">=3.9"
 dependencies = [
     "pyyaml>=6.0.5",

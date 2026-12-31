@@ -1,5 +1,5 @@
 """
-XORAS Systems LLC — Council Orchestrator
+XORAS Systems — Council Orchestrator
 Executes true multi-agent dual-pillar verification: Worker execution -> Critic audit -> Merkle provenance.
 """
 

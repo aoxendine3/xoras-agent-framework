@@ -24,7 +24,7 @@ def main():
     print("Datadog Formatted Log Payload:\n", datadog_payload)
 
     print("\n=== 3. AUTOMATED SOC2 & ISO 27001 COMPLIANCE AUDITOR ===")
-    auditor = SOC2ComplianceAuditor(organization="XORAS Systems LLC")
+    auditor = SOC2ComplianceAuditor(organization="XORAS Systems")
     report = auditor.generate_audit_report(env.trace_file)
     print(f"Compliance Verdict: {report.compliance_verdict}")
     print(f"Audit Summary: {report.audit_summary}")
